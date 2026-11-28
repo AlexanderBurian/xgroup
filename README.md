@@ -21,7 +21,8 @@ a počká na zavření cookie lišty. Přihlášenému zákazníkovi na detailu 
 vysvětlí nativní 5% cenu pouze tehdy, když ji Shoptet u daného produktu skutečně
 vrátí.
 
-Na všech stránkách také přidá horní zelený promo pruh „SLEVA 20% NA VŠE : BLACKFRIDAY“
+Na všech stránkách také přidá horní zelený promo pruh „SLEVA 20% S KÓDEM BLACKFRIDAY“
+(kód je vykreslený jako bílý kupónový štítek)
 s odpočtem do nejbližší neděle 24:00 (Europe/Prague); po vypršení se sám přepne
 na další neděli. Text a kód se mění v bloku `__xgKratasPromo`.
 Pruh se zapíná/vypíná proměnnou `PROMO_ON` v tomto bloku (aktuálně **zapnuto** –

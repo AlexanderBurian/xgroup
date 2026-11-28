@@ -69,8 +69,11 @@
       /* přihlášení / košík na mobilu: fixed top:50px pod lištou -> taky posunout */
       + '.user-action .popup-widget{margin-top:var(--xg-off,0px)}'
       + '#xg-promo *{box-sizing:border-box}'
-      + '#xg-promo .xg-pm{flex:0 0 auto}'
-      + '#xg-promo .xg-pm strong{font-weight:800;letter-spacing:.04em}'
+      + '#xg-promo .xg-pm{flex:0 0 auto;display:inline-flex;align-items:center;column-gap:.5em}'
+      /* kód jako kupónový štítek (bílý box, tmavě zelený text) -> ať je jasné, že je to kód k zadání */
+      + '#xg-promo .xg-code{display:inline-flex;align-items:center;height:1.75em;padding:0 .6em;line-height:1;'
+      + 'background:#fff;color:#2f5a00;text-shadow:none;font-weight:800;letter-spacing:.06em;'
+      + 'border-radius:.375em;box-shadow:0 0 3px rgba(0,0,0,.16)}'
       /* odpočet: "KONČÍ ZA" + bílé štítky s tmavě zelenými čísly */
       /* štítky mají pevnou výšku a obsah centrovaný flexem -> stejné místo nahoře i dole */
       + '#xg-promo .xg-pc{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:.375em}'
@@ -82,9 +85,9 @@
       /* optické centrování: box textu = od vršku verzálek po účaří (bez prázdného místa
          nad/pod písmem), flex pak centruje samotná písmena a číslice */
       + '@supports (text-box:trim-both cap alphabetic){'
-      + '#xg-promo .xg-pm,#xg-promo .xg-pl,#xg-promo .xg-pc i>span{text-box:trim-both cap alphabetic}}'
+      + '#xg-promo .xg-pl,#xg-promo .xg-pc i>span{text-box:trim-both cap alphabetic}}'
       + '@media(max-width:767px){#xg-promo{font-size:14px;padding:10px 8px;min-height:46px;column-gap:.6em}'
-      + '#xg-promo .xg-pm strong,#xg-promo .xg-pl{letter-spacing:0}'
+      + '#xg-promo .xg-pl{letter-spacing:0}#xg-promo .xg-code{padding:0 .45em}'
       + '#xg-promo .xg-pc{gap:.3em}#xg-promo .xg-pc i{min-width:0;padding:0 .4em;border-radius:.3em}}'
       /* VELKOOBCHOD v menu: plný zelený štítek (barva loga), bílý text */
       + '#navigation a[href$="/velkoobchod/"]>b{display:inline-block;background:#67b015;color:#fff;'
@@ -284,7 +287,7 @@
       bar.id = "xg-promo";
       bar.setAttribute("role", "region");
       bar.setAttribute("aria-label", "Black Friday: sleva 20 % na vše s kódem BLACKFRIDAY");
-      bar.innerHTML = '<span class="xg-pm">SLEVA 20% NA VŠE : <strong>BLACKFRIDAY</strong></span>'
+      bar.innerHTML = '<span class="xg-pm">SLEVA 20% S KÓDEM <span class="xg-code">BLACKFRIDAY</span></span>'
         + '<span class="xg-pc" aria-live="off"></span>';
       cd = bar.querySelector(".xg-pc");
 
