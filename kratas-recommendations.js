@@ -46,6 +46,12 @@
        v bar.innerHTML níže. */
     var PROMO_ON = true;
 
+    /* Pevný konec akce (jednorázově): neděle 29. 11. 2026 24:00 času Praha
+       (listopad = CET = UTC+1, proto 23:00 UTC). Po tomto okamžiku se pruh
+       nevykreslí a odpočet se nepřepíná na další neděli.
+       0 = odpočet běží průběžně do nejbližší neděle každý týden. */
+    var PROMO_END = Date.UTC(2026, 10, 29, 23, 0, 0);
+
     var TZ = "Europe/Prague";
     var css = ''
       /* zelená = barva loga KRATAS (#67b015) */
@@ -123,11 +129,23 @@
       return guess - offset(guess - offset(guess));    // 2. průchod kvůli letnímu času
     }
 
-    var bar, cd, deadline = 0;
+    var bar, cd, deadline = 0, promoTimer = 0;
     function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function endPromo() {                        // akce skončila -> pruh pryč, úklid layoutu
+      if (promoTimer) { clearInterval(promoTimer); promoTimer = 0; }
+      if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+      var ow = document.querySelector(".overall-wrapper");
+      if (ow) ow.style.removeProperty("padding-top");
+      document.documentElement.style.removeProperty("--xg-off");
+    }
     function tick() {
       var now = Date.now();
-      if (!deadline || now >= deadline) deadline = nextDeadline(now);
+      if (PROMO_END) {
+        if (now >= PROMO_END) { endPromo(); return; }   // jednorázová akce dojela
+        deadline = PROMO_END;
+      } else if (!deadline || now >= deadline) {
+        deadline = nextDeadline(now);                    // průběžně: další neděle
+      }
       var s = Math.max(0, Math.floor((deadline - now) / 1000));
       var d = Math.floor(s / 86400); s -= d * 86400;
       var h = Math.floor(s / 3600); s -= h * 3600;
@@ -242,7 +260,7 @@
       st.textContent = css;
       document.head.appendChild(st);
 
-      if (!PROMO_ON) {                       // pruh vypnutý -> jen menu (VELKOOBCHOD)
+      if (!PROMO_ON || (PROMO_END && Date.now() >= PROMO_END)) {   // vypnuto / po akci -> jen menu (VELKOOBCHOD)
         var mraf = 0;
         var menuOnly = function () {
           mraf = 0;
@@ -275,7 +293,7 @@
       else document.body.insertBefore(bar, document.body.firstChild);
 
       tick();
-      setInterval(tick, 1000);
+      promoTimer = setInterval(tick, 1000);
 
       layout();
       window.addEventListener("scroll", onScroll, { passive: true });
