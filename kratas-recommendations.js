@@ -34,15 +34,17 @@
     });
   })();
 
-  /* Promo pruh úplně nahoře: sleva NAVSE10 + odpočet do neděle 24:00
-     (Europe/Prague). Po vypršení se sám přepne na další neděli. */
+  /* Promo pruh úplně nahoře: Black Friday sleva 20 % s kódem BLACKFRIDAY
+     + odpočet do neděle 24:00 (Europe/Prague). Odpočet cílí na nejbližší
+     neděli 24:00 – tj. 29. 11. 2026; po vypršení se sám přepne na další neděli. */
   (function () {
     if (window.__xgKratasPromo) return;
     window.__xgKratasPromo = true;
 
-    /* Zapnutí/vypnutí zeleného promo pruhu (akce NAVSE10). false = pruh se
-       nezobrazí; zvýraznění a přesun VELKOOBCHODU v menu běží dál. */
-    var PROMO_ON = false;
+    /* Zapnutí/vypnutí zeleného promo pruhu. false = pruh se nezobrazí;
+       zvýraznění a přesun VELKOOBCHODU v menu běží dál. Text a kód se mění
+       v bar.innerHTML níže. */
+    var PROMO_ON = true;
 
     var TZ = "Europe/Prague";
     var css = ''
@@ -263,8 +265,8 @@
       bar = document.createElement("div");
       bar.id = "xg-promo";
       bar.setAttribute("role", "region");
-      bar.setAttribute("aria-label", "Akce: sleva 10 % na vše");
-      bar.innerHTML = '<span class="xg-pm">SLEVA 10% NA VŠE : <strong>NAVSE10</strong></span>'
+      bar.setAttribute("aria-label", "Black Friday: sleva 20 % na vše s kódem BLACKFRIDAY");
+      bar.innerHTML = '<span class="xg-pm">SLEVA 20% NA VŠE : <strong>BLACKFRIDAY</strong></span>'
         + '<span class="xg-pc" aria-live="off"></span>';
       cd = bar.querySelector(".xg-pc");
 
