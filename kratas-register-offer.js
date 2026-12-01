@@ -286,9 +286,13 @@
     })();
   }
 
+  /* Dárkový pop up (modal „Máme pro vás dárek"): false = nezobrazí se vůbec.
+     Členská cena „Sleva 5 %" na detailu produktu běží dál nezávisle. */
+  var POPUP_ON = false;
+
   function start() {
     injectStyles();
-    startPopup();
+    if (POPUP_ON) startPopup();
     startMemberPrice();
   }
 
