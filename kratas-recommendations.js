@@ -34,19 +34,6 @@
     });
   })();
 
-  /* Popisy produktů: plné kulaté puntíky v barvě loga (zelené) */
-  (function () {
-    if (document.getElementById("xg-desc-css")) return;
-    var st = document.createElement("style");
-    st.id = "xg-desc-css";
-    st.textContent = ''
-      + '.basic-description ul,.p-short-description ul{list-style:none!important;padding-left:0!important;margin-left:0}'
-      + '.basic-description ul>li,.p-short-description ul>li{position:relative;list-style:none!important;padding-left:1.5em;margin-bottom:.45em}'
-      + '.basic-description ul>li::before,.p-short-description ul>li::before{content:"";position:absolute;left:.2em;top:.55em;'
-      + 'width:.55em;height:.55em;border-radius:50%;background:#67b015}';
-    (document.head || document.documentElement).appendChild(st);
-  })();
-
   /* Promo pruh úplně nahoře: Black Friday sleva 20 % s kódem BLACKFRIDAY
      + odpočet do neděle 24:00 (Europe/Prague). Odpočet cílí na nejbližší
      neděli 24:00 – tj. 29. 11. 2026; po vypršení se sám přepne na další neděli. */
