@@ -34,6 +34,18 @@
     });
   })();
 
+  /* Popisy produktů: odrážky v barvě loga (zelené) */
+  (function () {
+    if (document.getElementById("xg-desc-css")) return;
+    var st = document.createElement("style");
+    st.id = "xg-desc-css";
+    st.textContent = ''
+      + '.basic-description ul,.p-short-description ul{padding-left:1.35em}'
+      + '.basic-description ul li::marker,.p-short-description ul li::marker{color:#67b015;font-size:1.2em}'
+      + '.basic-description ul li,.p-short-description ul li{margin-bottom:.3em}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
+
   /* Promo pruh úplně nahoře: Black Friday sleva 20 % s kódem BLACKFRIDAY
      + odpočet do neděle 24:00 (Europe/Prague). Odpočet cílí na nejbližší
      neděli 24:00 – tj. 29. 11. 2026; po vypršení se sám přepne na další neděli. */
